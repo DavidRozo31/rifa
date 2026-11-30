@@ -2,8 +2,8 @@
 
 Página para vender los 100 números de una rifa y panel de administrador para confirmar pagos y hacer el sorteo.
 
-- **Página pública:** `https://davidrozo31.github.io/rifa/` → es el link que se comparte.
-- **Panel de administrador:** `https://davidrozo31.github.io/rifa/admin.html`
+- **Página pública:** `https://rifasolidaria-six.vercel.app` → es el link que se comparte.
+- **Panel de administrador:** `https://rifasolidaria-six.vercel.app/admin.html` (también desde el botón "Acceso admin").
 
 ## Cómo funciona
 
@@ -23,7 +23,7 @@ Todo se actualiza en tiempo real.
 3. En **Authentication → Users → Add user → Create new user** crea ese mismo correo con una contraseña (marca *Auto Confirm User*).
 4. En **Authentication → Sign In / Providers** desactiva **Allow new users to sign up** (así nadie más puede crear cuentas).
 5. En **Project Settings → API** copia la **Project URL** y la **anon / publishable key** y pégalas en `js/config.js`.
-6. Haz push a `main`: GitHub Actions publica la página automáticamente.
+6. Haz push a `main`: Vercel (proyecto `rifasolidaria`) publica la página automáticamente.
 7. Entra al panel → **Configuración** y llena premio, valor, Nequi, llave, WhatsApp y fecha.
 
 Mientras `js/config.js` esté vacío la app funciona en **modo demo** (datos solo en el navegador), útil para ver el diseño.
