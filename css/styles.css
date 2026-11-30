@@ -207,6 +207,12 @@ dialog.modal.foto .modal-x { color: #fff; text-shadow: 0 1px 4px #000; z-index: 
 .estado.rechazada, .estado.vencida { background: var(--danger-bg); color: var(--danger); }
 
 footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 30px 16px 110px; }
+.acceso-admin { margin-top: 18px; }
+.acceso-admin a {
+  display: inline-block; color: var(--muted); text-decoration: none; font-size: .82rem;
+  border: 1px solid var(--border); border-radius: 99px; padding: .45em 1em; transition: color .15s, border-color .15s;
+}
+.acceso-admin a:hover { color: var(--primary); border-color: var(--primary); }
 
 /* ---------- Modales ---------- */
 dialog.modal {
