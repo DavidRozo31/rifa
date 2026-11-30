@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rifa · Elige tu número</title>
+  <meta name="description" content="Elige tu número de la suerte del 00 al 99 y participa en la rifa.">
+  <meta property="og:title" content="¡Participa en la rifa! Elige tu número">
+  <meta property="og:description" content="100 números del 00 al 99. Aparta el tuyo y paga por Nequi o llave.">
+  <meta name="theme-color" content="#6d28d9">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="contenedor">
+      <span class="etiqueta">🎟️ RIFA · 00 al 99</span>
+      <h1 id="titulo">Cargando rifa…</h1>
+      <p id="descripcion"></p>
+      <p class="premio" id="premio"></p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="info-grid" aria-label="Datos de la rifa">
+      <div class="info"><div class="k">Valor número</div><div class="v" id="precio">—</div></div>
+      <div class="info"><div class="k">Sorteo</div><div class="v" id="fecha">—</div></div>
+      <div class="info"><div class="k">Disponibles</div><div class="v" id="disponibles">—</div></div>
+    </section>
+
+    <div class="progreso">
+      <div class="barra"><i id="barra"></i></div>
+      <div class="txt"><span id="txt-vendidos"></span><span id="txt-loteria"></span></div>
+    </div>
+
+    <div id="ganador" class="ganador oculto"></div>
+    <div id="aviso-cerrada" class="aviso cerrada oculto"></div>
+
+    <div class="leyenda">
+      <span><i class="l-libre"></i>Disponible</span>
+      <span><i class="l-sel"></i>Tu selección</span>
+      <span><i class="l-res"></i>Apartado</span>
+      <span><i class="l-ven"></i>Vendido</span>
+    </div>
+
+    <p class="muted" style="text-align:center;margin:0 0 12px">Toca uno o varios números para apartarlos.</p>
+
+    <div id="grilla" class="grilla" role="group" aria-label="Números de la rifa">
+      <div class="cargando" style="grid-column:1/-1">Cargando números…</div>
+    </div>
+
+    <section id="mis-numeros" class="mis-numeros oculto">
+      <h2 style="font-size:1.15rem">Tus compras en este celular</h2>
+      <ul id="mis-lista"></ul>
+    </section>
+  </main>
+
+  <footer>
+    Los números apartados se confirman cuando el organizador verifica tu pago.<br>
+    <span id="footer-reserva"></span>
+  </footer>
+
+  <div id="barra-compra" class="barra-compra" aria-live="polite">
+    <div class="contenedor" style="max-width:728px">
+      <div class="resumen"><span id="sel-cant"></span><b id="sel-total"></b></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" id="btn-limpiar">Quitar</button>
+        <button class="btn btn-primario" id="btn-comprar">Comprar</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/public.js"></script>
+</body>
+</html>
