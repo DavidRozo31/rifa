@@ -355,5 +355,5 @@ end $$;
 
 -- ---------- ADMINISTRADORES ------------------------------------------
 -- Cambia el correo por el tuyo (el mismo que crees en Authentication → Users).
-insert into public.admins (email) values ('CAMBIA-ESTE@correo.com')
+insert into public.admins (email) values ('admin@rifasolidaria.com')
 on conflict (email) do nothing;
