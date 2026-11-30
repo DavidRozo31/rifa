@@ -33,8 +33,7 @@ function render() {
   document.title = `${s.titulo} · Elige tu número`;
   $('#titulo').textContent = s.titulo;
   $('#descripcion').textContent = s.descripcion || '';
-  $('#premio').innerHTML = s.premio ? `Premio: <b>${esc(s.premio)}</b>` : '';
-  $('#premio-card-nombre').textContent = s.premio || 'Figura de la Sagrada Familia';
+  $('#premio').textContent = s.premio || 'Figura de la Sagrada Familia';
   $('#precio').textContent = dinero(s.precio_numero);
   $('#fecha').textContent = s.fecha_sorteo
     ? new Date(s.fecha_sorteo + 'T12:00:00').toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })

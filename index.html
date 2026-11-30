@@ -12,7 +12,7 @@
   <meta property="og:image:width" content="800">
   <meta property="og:image:height" content="1000">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#6d28d9">
+  <meta name="theme-color" content="#0ea5e9">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,11 +21,20 @@
 </head>
 <body>
   <header class="hero">
-    <div class="contenedor">
-      <span class="etiqueta">🎟️ RIFA · 00 al 99</span>
-      <h1 id="titulo">Cargando rifa…</h1>
-      <p id="descripcion"></p>
-      <p class="premio" id="premio"></p>
+    <div class="contenedor hero-top">
+      <span class="etiqueta">✦ Rifa solidaria · 00 al 99</span>
+      <a class="btn-admin" href="admin.html" rel="nofollow">🔒 Acceso admin</a>
+    </div>
+    <div class="contenedor hero-grid">
+      <div class="hero-texto">
+        <h1 id="titulo">Cargando rifa…</h1>
+        <p id="descripcion" class="descripcion"></p>
+        <p class="premio"><span>Se rifa</span><b id="premio">Figura de la Sagrada Familia</b></p>
+      </div>
+      <button type="button" class="premio-foto" id="premio-foto" aria-label="Ver foto del premio en grande">
+        <img src="img/premio.jpg" width="800" height="1000" alt="Figura de la Sagrada Familia: María y José abrazando al Niño Jesús, en tonos pastel" loading="eager">
+        <span class="lupa">Toca para ampliar</span>
+      </button>
     </div>
   </header>
 
@@ -40,17 +49,6 @@
       <div class="barra"><i id="barra"></i></div>
       <div class="txt"><span id="txt-vendidos"></span><span id="txt-loteria"></span></div>
     </div>
-
-    <figure class="premio-card">
-      <button type="button" class="premio-foto" id="premio-foto" aria-label="Ver foto del premio en grande">
-        <img src="img/premio.jpg" width="800" height="1000" alt="Figura de la Sagrada Familia: María y José abrazando al Niño Jesús, en tonos pastel" loading="eager">
-      </button>
-      <figcaption>
-        <span class="k">Se rifa</span>
-        <b id="premio-card-nombre">Figura de la Sagrada Familia</b>
-        <span class="muted">Toca la foto para verla en grande.</span>
-      </figcaption>
-    </figure>
 
     <div id="ganador" class="ganador oculto"></div>
     <div id="aviso-cerrada" class="aviso cerrada oculto"></div>
@@ -77,7 +75,6 @@
   <footer>
     Los números apartados se confirman cuando el organizador verifica tu pago.<br>
     <span id="footer-reserva"></span>
-    <div class="acceso-admin"><a href="admin.html" rel="nofollow">🔒 Acceso admin</a></div>
   </footer>
 
   <div id="barra-compra" class="barra-compra" aria-live="polite">
