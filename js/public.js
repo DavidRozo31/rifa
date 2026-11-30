@@ -2,7 +2,6 @@ import api, { DEMO } from './api.js';
 import { $, pad, dinero, esc, fechaLarga, linkWa, toast, copiar, abrirModal, debounce, bannerDemo } from './util.js';
 
 const LS_COMPRAS = 'rifa-mis-compras';
-const LS_DATOS = 'rifa-mis-datos';
 
 let settings = null;
 let tickets = [];
@@ -12,6 +11,7 @@ const leerLS = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) ??
 const escribirLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin almacenamiento */ } };
 
 if (DEMO) bannerDemo();
+try { localStorage.removeItem('rifa-mis-datos'); } catch { /* nada */ }
 
 // ------------------------------------------------------------ Carga
 async function cargar() {
@@ -166,7 +166,6 @@ $('#mis-lista').addEventListener('click', (e) => {
 
 function abrirFormulario() {
   const nums = [...seleccion].sort((a, b) => a - b);
-  const datos = leerLS(LS_DATOS, {});
   const d = abrirModal(`
     <h3>Apartar ${nums.length > 1 ? 'tus números' : 'tu número'}</h3>
     <div class="chips" style="margin:10px 0">${nums.map((n) => `<span class="chip p">${pad(n)}</span>`).join('')}</div>
@@ -174,16 +173,16 @@ function abrirFormulario() {
     <form id="form-compra" novalidate>
       <div class="campo">
         <label for="f-nombre">Nombre completo</label>
-        <input id="f-nombre" type="text" autocomplete="name" required minlength="3" maxlength="80" value="${esc(datos.nombre || '')}" placeholder="Ej: Ana María Pérez">
+        <input id="f-nombre" type="text" autocomplete="name" required minlength="3" maxlength="80" placeholder="Ej: Ana María Pérez">
       </div>
       <div class="campo">
         <label for="f-tel">Celular (WhatsApp)</label>
-        <input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" required value="${esc(datos.telefono || '')}" placeholder="Ej: 300 123 4567">
+        <input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Ej: 300 123 4567">
         <small>Lo usamos solo para confirmarte la compra.</small>
       </div>
       <button class="btn btn-primario btn-bloque" type="submit">Apartar y ver cómo pagar</button>
     </form>`, {
-    onOpen: (dlg) => setTimeout(() => dlg.querySelector(datos.nombre ? '#f-tel' : '#f-nombre').focus(), 50),
+    onOpen: (dlg) => setTimeout(() => dlg.querySelector('#f-nombre').focus(), 50),
   });
 
   d.querySelector('#form-compra').addEventListener('submit', async (ev) => {
@@ -196,7 +195,6 @@ function abrirFormulario() {
     btn.disabled = true; btn.textContent = 'Apartando…';
     try {
       const r = await api.reservar(nombre, telefono, nums);
-      escribirLS(LS_DATOS, { nombre, telefono });
       const compra = { id: r.id, numeros: r.numeros, total: r.total, nombre, fecha: new Date().toISOString() };
       escribirLS(LS_COMPRAS, [compra, ...leerLS(LS_COMPRAS, [])].slice(0, 20));
       seleccion.clear();
