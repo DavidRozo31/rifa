@@ -3,10 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Rifa · Elige tu número</title>
-  <meta name="description" content="Elige tu número de la suerte del 00 al 99 y participa en la rifa.">
-  <meta property="og:title" content="¡Participa en la rifa! Elige tu número">
-  <meta property="og:description" content="100 números del 00 al 99. Aparta el tuyo y paga por Nequi o llave.">
+  <title>Rifa Solidaria · Elige tu número</title>
+  <meta name="description" content="Rifa Solidaria: se rifa una figura de la Sagrada Familia. Elige tu número del 00 al 99.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rifa Solidaria · ¡Elige tu número!">
+  <meta property="og:description" content="Se rifa una figura de la Sagrada Familia. 100 números del 00 al 99: aparta el tuyo y paga por Nequi o llave.">
+  <meta property="og:image" content="https://rifasolidaria-six.vercel.app/img/premio.jpg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="1000">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#6d28d9">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,6 +40,17 @@
       <div class="barra"><i id="barra"></i></div>
       <div class="txt"><span id="txt-vendidos"></span><span id="txt-loteria"></span></div>
     </div>
+
+    <figure class="premio-card">
+      <button type="button" class="premio-foto" id="premio-foto" aria-label="Ver foto del premio en grande">
+        <img src="img/premio.jpg" width="800" height="1000" alt="Figura de la Sagrada Familia: María y José abrazando al Niño Jesús, en tonos pastel" loading="eager">
+      </button>
+      <figcaption>
+        <span class="k">Se rifa</span>
+        <b id="premio-card-nombre">Figura de la Sagrada Familia</b>
+        <span class="muted">Toca la foto para verla en grande.</span>
+      </figcaption>
+    </figure>
 
     <div id="ganador" class="ganador oculto"></div>
     <div id="aviso-cerrada" class="aviso cerrada oculto"></div>

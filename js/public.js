@@ -34,6 +34,7 @@ function render() {
   $('#titulo').textContent = s.titulo;
   $('#descripcion').textContent = s.descripcion || '';
   $('#premio').innerHTML = s.premio ? `Premio: <b>${esc(s.premio)}</b>` : '';
+  $('#premio-card-nombre').textContent = s.premio || 'Figura de la Sagrada Familia';
   $('#precio').textContent = dinero(s.precio_numero);
   $('#fecha').textContent = s.fecha_sorteo
     ? new Date(s.fecha_sorteo + 'T12:00:00').toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })
@@ -141,6 +142,11 @@ $('#grilla').addEventListener('click', (e) => {
   }
   renderGrilla();
   renderBarra();
+});
+
+$('#premio-foto').addEventListener('click', () => {
+  const img = $('#premio-foto img');
+  abrirModal(`<img src="${img.src}" alt="${esc(img.alt)}">`).classList.add('foto');
 });
 
 $('#btn-limpiar').addEventListener('click', () => { seleccion.clear(); renderGrilla(); renderBarra(); });

@@ -126,6 +126,25 @@ textarea { resize: vertical; min-height: 70px; }
 .barra > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--primary-2), var(--accent)); border-radius: 99px; transition: width .6s; }
 .progreso .txt { display: flex; justify-content: space-between; font-size: .85rem; color: var(--muted); margin-top: 6px; }
 
+.premio-card {
+  margin: 18px 0 6px; display: grid; grid-template-columns: minmax(0, 280px) 1fr; gap: 16px; align-items: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px;
+}
+.premio-foto { padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px; overflow: hidden; display: block; }
+.premio-foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .3s; }
+.premio-foto:hover img { transform: scale(1.03); }
+.premio-card figcaption { display: grid; gap: 4px; }
+.premio-card .k { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.premio-card b { font-size: 1.35rem; line-height: 1.2; }
+.premio-card .muted { font-size: .85rem; }
+@media (max-width: 480px) {
+  .premio-card { grid-template-columns: 1fr; text-align: center; }
+  .premio-foto { max-width: 300px; margin: 0 auto; }
+}
+dialog.modal.foto { padding: 0; max-width: min(560px, calc(100% - 24px)); background: #000; }
+dialog.modal.foto img { display: block; width: 100%; height: auto; }
+dialog.modal.foto .modal-x { color: #fff; text-shadow: 0 1px 4px #000; z-index: 1; }
+
 .aviso { border-radius: 14px; padding: 14px 16px; margin: 16px 0; font-weight: 500; }
 .aviso.cerrada { background: var(--warn-bg); color: var(--warn); }
 .ganador {
